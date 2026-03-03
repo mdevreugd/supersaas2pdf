@@ -1,0 +1,13 @@
+output_dir: output
+
+schedules:
+  - name: My Training
+    schedule_id: 123456
+    fields:
+      - full_name
+
+  - name: My Event
+    schedule_id: 234567
+    fields:
+      - full_name
+      - field_1_r

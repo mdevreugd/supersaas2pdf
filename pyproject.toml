@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supersaas2pdf"
+version = "0.1.0"
+description = "Fetch SuperSaaS appointment data and generate PDF registration slips"
+requires-python = ">=3.14"
+dependencies = [
+    "supersaas-api-client>=2.0.1",
+    "python-dotenv>=1.0",
+    "reportlab>=4.0",
+    "pypdfium2>=4.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+supersaas2pdf = "supersaas2pdf.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
